@@ -1,0 +1,50 @@
+       Functions:
+A stored function is a specialized type of stored program designed to return a single value and use stored functions to encapsulate common formulas or business rules,making them reusable across SQLstatements or other stored programs.
+
+Syntax:
+
+DELIMITER $$
+CREATE FUNCTION function_name(
+ parameter1,
+ parameter2,…
+)
+RETURNS datatype
+[NOT] DETERMINISTIC
+BEGIN
+ -- statements
+END $$
+DELIMITER ;
+
+EX:
+
+CREATE FUNCTION GetFullName(@FirstName VARCHAR(40), @LastName VARCHAR(40))
+RETURNS VARCHAR(100)
+AS
+BEGIN
+  RETURN CONCAT(@FirstName, ' ', @LastName);
+END;
+
+SELECT * from GetFullName('leo', 'das') AS FullName;
+
+
+   FUNCTION
+
+SHOW DATABASES;
+USE PRACTICES;
+SHOW  TABLES;
+DELIMITER $$
+
+CREATE FUNCTION GetProductName(@ProductID INT)
+RETURNS VARCHAR(205)
+AS
+BEGIN
+  DECLARE @ProductName VARCHAR(205);
+  SELECT @ProductName = ProductName 
+  FROM Products 
+  WHERE ProductID = @ProductID;
+  RETURN @ProductName;
+END;
+
+DELIMITER ;
+
+SELECT* from GetProductName(1) AS ProductName;
